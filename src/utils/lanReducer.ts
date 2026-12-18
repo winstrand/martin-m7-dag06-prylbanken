@@ -19,7 +19,7 @@ function ingenMer(action: never): never {
 //   "tomma":      returnera en tom lista
 export function lanReducer(state: Lan[], action: LanAction): Lan[] {
   switch (action.typ) {
-    case 'laggTill':
+    case 'laggTill': {
       if (
         !action.pryl.ledig ||
         state.some((l) => l.pryl.id === action.pryl.id)
@@ -27,16 +27,13 @@ export function lanReducer(state: Lan[], action: LanAction): Lan[] {
         return state
       }
       return [...state, { pryl: action.pryl, dagar: MIN_DAGAR }]
+    }
     case 'taBort':
       return state.filter((l) => l.pryl.id !== action.id)
-    case 'andraDagar':
-      return state.map((l) => {
-        if (l.pryl.id === action.id) {
-          const dagar = Math.min(MAX_DAGAR, Math.max(MIN_DAGAR, action.dagar))
-          return { ...l, dagar }
-        }
-        return l
-      })
+    case 'andraDagar': {
+      const dagar = Math.min(MAX_DAGAR, Math.max(MIN_DAGAR, action.dagar))
+      return state.map((l) => (l.pryl.id === action.id ? { ...l, dagar } : l))
+    }
     case 'tomma':
       return []
     default:
