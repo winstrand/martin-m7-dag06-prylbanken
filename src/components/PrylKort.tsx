@@ -33,7 +33,7 @@ export default function PrylKort({
       <StatusBadge ledig={pryl.ledig} />
       {/* UPPGIFT: Låna-knappen ska vara avstängd om prylen är utlånad ELLER redan finns i Mina lån (lanad),
           anropa onLana(pryl) vid klick och visa texten "I din lista" när lanad är true, annars "Låna". */}
-      <Button disabled={!pryl.ledig} onClick={() => onLana(pryl)}>
+      <Button disabled={!pryl.ledig || lanad} onClick={() => onLana(pryl)}>
         {lanad ? 'I din lista' : 'Låna'}
       </Button>
       {/* Favoritknapp: pressed berättar om den är nedtryckt. onClick anropar funktionen vi fick som prop. */}
